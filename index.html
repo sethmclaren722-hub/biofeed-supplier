@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eco Fuel Suppliers</title>
+
+<style>
+body {
+    margin:0;
+    font-family: 'Segoe UI', sans-serif;
+    background:#f5f7f6;
+    color:#333;
+}
+
+header {
+    background:#0a5c36;
+    color:white;
+    padding:25px;
+    text-align:center;
+}
+
+nav {
+    background:#083f26;
+    text-align:center;
+    padding:12px;
+}
+nav a {
+    color:white;
+    margin:0 15px;
+    text-decoration:none;
+    font-weight:500;
+}
+
+.hero {
+    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+    url('https://images.unsplash.com/photo-1605810230434-7631ac76ec81');
+    background-size:cover;
+    background-position:center;
+    color:white;
+    text-align:center;
+    padding:100px 20px;
+}
+
+.hero h1 { font-size:40px; }
+
+section {
+    padding:50px 20px;
+    max-width:1100px;
+    margin:auto;
+}
+
+.grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(250px,1fr));
+    gap:20px;
+}
+
+.card {
+    background:white;
+    padding:20px;
+    border-radius:12px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.1);
+}
+
+img {
+    width:100%;
+    border-radius:10px;
+}
+
+.btn {
+    background:#0a5c36;
+    color:white;
+    padding:12px 20px;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+    margin-top:10px;
+}
+
+input {
+    width:100%;
+    padding:10px;
+    margin-top:10px;
+    border-radius:6px;
+    border:1px solid #ccc;
+}
+
+footer {
+    background:#083f26;
+    color:white;
+    text-align:center;
+    padding:15px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Eco Fuel Suppliers</h1>
+<p>Reliable Biomass & Waste Supply for Biogas Systems in Uganda</p>
+</header>
+
+<nav>
+<a href="#about">About</a>
+<a href="#services">Services</a>
+<a href="#gallery">Gallery</a>
+<a href="#dashboard">Dashboard</a>
+<a href="#contact">Contact</a>
+</nav>
+
+<div class="hero">
+<h1>Power Your Biodigester Consistently</h1>
+<p>We supply the fuel your system depends on</p>
+</div>
+
+<section id="about">
+<h2>About Us</h2>
+<p>
+Eco Fuel Suppliers ensures a steady and dependable supply of organic waste
+materials for biodigester plants across Uganda. We eliminate feedstock shortages
+and improve energy reliability.
+</p>
+</section>
+
+<section id="services">
+<h2>Our Services</h2>
+<div class="grid">
+<div class="card">Organic waste collection</div>
+<div class="card">Scheduled biomass delivery</div>
+<div class="card">Bulk supply contracts</div>
+<div class="card">Farm & market waste sourcing</div>
+</div>
+</section>
+
+<section id="gallery">
+<h2>Biodigester Plants</h2>
+<div class="grid">
+<img src="https://images.unsplash.com/photo-1584270354949-1f77d4a4d0d5">
+<img src="https://images.unsplash.com/photo-1597764699512-5c1d1c4b2b7b">
+<img src="https://images.unsplash.com/photo-1625246333195-78d9c38ad449">
+</div>
+</section>
+
+<section id="dashboard">
+<h2>Customer Dashboard</h2>
+
+<div class="card">
+<h3>Place Order</h3>
+<input type="text" id="name" placeholder="Your Name">
+<input type="number" id="amount" placeholder="Quantity (kg)">
+<button class="btn" onclick="addOrder()">Submit Order</button>
+<p id="msg"></p>
+</div>
+
+<div class="card">
+<h3>Orders</h3>
+<ul id="list"></ul>
+</div>
+
+</section>
+
+<section id="contact">
+<h2>Contact</h2>
+<p>Phone: +256 702 857086</p>
+<p>
+WhatsApp: 
+<a href="https://wa.me/256702857086">Chat Now</a>
+</p>
+<p>Email: ecofuelsuppliers@gmail.com</p>
+</section>
+
+<footer>
+<p>© 2026 Eco Fuel Suppliers</p>
+</footer>
+
+<script>
+let orders = [];
+
+function addOrder() {
+    let name = document.getElementById("name").value;
+    let amount = document.getElementById("amount").value;
+
+    if(name === "" || amount === "") {
+        alert("Please fill all fields");
+        return;
+    }
+
+    let order = name + " ordered " + amount + "kg";
+    orders.push(order);
+
+    document.getElementById("msg").innerText = "Order submitted!";
+    displayOrders();
+}
+
+function displayOrders() {
+    let list = document.getElementById("list");
+    list.innerHTML = "";
+
+    orders.forEach(o => {
+        let li = document.createElement("li");
+        li.innerText = o;
+        list.appendChild(li);
+    });
+}
+</script>
+
+</body>
+</html>
